@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushant Patel | Laptop Technician</title>
+<meta name="claude:search" content="Portfolio website for Sushant Patel, a laptop technician. Visitors see his photo on an opening laptop, check common laptop problems, read about services and the repair process, and prepare a repair request.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home">Sushant Patel</a>
+  <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links">
+    <a href="#about">About</a><a href="#check">Problem check</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <canvas id="circuit" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1>Sushant Patel</h1>
+    <p class="role">Laptop technician who <span id="typed">fixes slow laptops</span><span class="caret" aria-hidden="true"></span></p>
+    <p class="lead">Hardware repair, software setup and upgrades, with the fault explained to you in plain words before any work starts.</p>
+    <div class="actions">
+      <a class="btn" href="#contact">Request a repair</a>
+      <a class="btn ghost" href="#check">Check your problem</a>
+    </div>
+  </div>
+  <div class="laptop" id="laptop">
+    <div class="lid">
+      <div class="screen"><img src="sushant.jpg" alt="Sushant Patel sitting on a stone bench in a white shirt" width="960" height="1280"></div>
+    </div>
+    <div class="base" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+<section id="about" class="wrap split reveal">
+  <h2>About me</h2>
+  <div>
+    <p class="big">I repair and maintain laptops, from a fresh Windows install to a broken hinge or a swapped screen.</p>
+    <p>My aim is simple: find the real cause, fix only what needs fixing, and hand your laptop back working with your files looked after.</p>
+    <ul class="chips">
+      <li>Fault diagnosis</li><li>Part replacement</li><li>SSD and RAM upgrades</li><li>Windows and drivers</li><li>Virus removal</li><li>Data backup</li><li>Cooling service</li>
+    </ul>
+  </div>
+</section>
+<section id="check" class="bench">
+  <div class="wrap">
+    <h2>What is your laptop doing?</h2>
+    <p>Pick the closest problem to see what I would check.</p>
+    <div class="checker">
+      <div class="symptoms" role="group" aria-label="Laptop problems">
+        <button data-k="slow" aria-pressed="true">It is very slow</button>
+        <button data-k="power" aria-pressed="false">It will not turn on</button>
+        <button data-k="heat" aria-pressed="false">It overheats or is loud</button>
+        <button data-k="screen" aria-pressed="false">The screen is broken or blank</button>
+        <button data-k="battery" aria-pressed="false">The battery drains fast</button>
+      </div>
+      <div class="result" aria-live="polite">
+        <div class="scan" aria-hidden="true"></div>
+        <h3 id="rTitle"></h3>
+        <ul id="rList"></ul>
+        <p id="rTip"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="services" class="wrap">
+  <h2 class="reveal">Services</h2>
+  <div class="services">
+    <article class="reveal"><h3>Screen, keyboard and hinge</h3><p>Replacing cracked displays, dead keys and damaged hinges with matching parts.</p></article>
+    <article class="reveal"><h3>Speed upgrades</h3><p>Moving to an SSD and adding memory so an older laptop feels quick again.</p></article>
+    <article class="reveal"><h3>Software and virus cleanup</h3><p>Operating system installs, drivers, updates and malware removal.</p></article>
+    <article class="reveal"><h3>Charging and battery</h3><p>Testing the charger, charging port and battery, then replacing the faulty part.</p></article>
+    <article class="reveal"><h3>Cooling maintenance</h3><p>Cleaning the fan and vents and applying fresh thermal paste.</p></article>
+    <article class="reveal"><h3>Data backup and transfer</h3><p>Copying your files safely before a repair or to a new machine.</p></article>
+  </div>
+</section>
+<section id="process" class="wrap">
+  <h2 class="reveal">How a repair goes</h2>
+  <ol class="steps" id="steps">
+    <li><b>Diagnose</b><span>I test the laptop and find the cause.</span></li>
+    <li><b>Quote</b><span>You hear the problem and the price, then decide.</span></li>
+    <li><b>Repair</b><span>I fix or replace only what we agreed.</span></li>
+    <li><b>Test and return</b><span>We check it together before you take it home.</span></li>
+  </ol>
+</section>
+<section id="contact" class="bench">
+  <div class="wrap split">
+    <div>
+      <h2>Request a repair</h2>
+      <p>Tell me the model and the problem.</p>
+      <dl>
+        <dt>Phone</dt><dd id="cPhone">+977 9747632404</dd>
+        <dt>Email</dt><dd id="cEmail">patelsushant093@gmail.com</dd>
+        <dt>Location</dt><dd id="cPlace">ALEX TECH SOLUTIONS</dd>
+      </dl>
+    </div>
+    <form id="form">
+      <label for="name">Your name</label><input id="name" required autocomplete="name">
+      <label for="model">Laptop brand and model</label><input id="model">
+      <label for="msg">What is wrong?</label><textarea id="msg" rows="4" required></textarea>
+      <button class="btn" type="submit">Prepare message</button>
+      <div id="ready" hidden>
+        <p>Your message is ready. It is not sent yet.</p>
+        <pre id="preview"></pre>
+        <div class="actions">
+          <button class="btn" type="button" id="copy">Copy message</button>
+          <a class="btn ghost" id="wa" target="_blank" rel="noopener">Open WhatsApp</a>
+          <a class="btn ghost" id="mail">Open email</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<footer>© <span id="year"></span> Sushant Patel, laptop technician</footer>
+<script src="script.js"></script>
+</body>
+</html>
